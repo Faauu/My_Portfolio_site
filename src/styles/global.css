@@ -1,0 +1,151 @@
+@import "./variable.css";
+
+* { box-sizing: border-box; 
+scroll-behavior: smooth;}
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* container helper */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* basic button styles used in navbar */
+.btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+  background: transparent;
+}
+
+/* primary accent gradient */
+.btn-accent {
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ghost button */
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* small muted text */
+.muted { color: var(--muted); }
+
+/* grid helpers for header content */
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 10px;
+}
+
+/* ensure big clickable areas on mobile */
+.icon-btn { padding: 8px; border-radius: 8px; }
+
+/* hide/show helpers (clean) */
+/* default: desktop-first */
+.hide-sm { display: flex; }
+.show-sm { display: none; }
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+  .hide-sm { display: none !important; }
+  .show-sm { display: flex !important; }
+}
+
+/* Desktop (>= 768px) explicit rules */
+@media (min-width: 768px) {
+  .hide-sm { display: flex !important; }
+  .show-sm { display: none !important; }
+}
+
+/* NAV LINK STYLES - desktop & mobile */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  transition: background var(--nav-link-transition, 180ms ease), color var(--nav-link-transition, 180ms ease), transform 120ms ease;
+}
+
+/* Hover (desktop & mobile) */
+.nav-link:hover {
+  background: var(--nav-link-hover-bg, rgba(0,0,0,0.04));
+  text-decoration: none;
+}
+
+/* Active state */
+.nav-link.active {
+  background: var(--nav-link-active-bg, rgba(0,0,0,0.06));
+  color: var(--nav-link-active-text, var(--accent-start));
+}
+
+/* Focus accessibility */
+.nav-link:focus {
+  outline: 2px solid rgba(0,0,0,0.12);
+  outline-offset: 2px;
+}
+
+/* Mobile sidebar link styles */
+aside#main-menu .nav-link {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  color: inherit; /* inherits the sidebar text color (inline or var) */
+}
+
+/* Active inside the mobile sidebar for light theme (purple sidebar) */
+[data-theme="light"] aside#main-menu .nav-link.active {
+  background: var(--nav-link-mobile-active-bg, rgba(255,255,255,0.12));
+  color: var(--nav-link-mobile-active-text, #fff);
+}
+
+/* Active inside the mobile sidebar for dark theme (light sidebar) */
+[data-theme="dark"] aside#main-menu .nav-link.active {
+  background: var(--nav-link-mobile-active-bg, rgba(0,0,0,0.06));
+  color: var(--nav-link-mobile-active-text, #0b1020);
+}
+
+/* Icon button layout fix */
+.icon-btn { display: inline-flex; justify-content: center; align-items: center; }
+
+/* Hover transform for Font Awesome icons inside .btn */
+.btn i {
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+.btn:hover i { transform: scale(1.08); }
+
+/* small tweak: subtle active lift on desktop active link */
+@media (min-width: 768px) {
+  .nav-link.active { transform: translateY(-1px); }
+}
+
+/* Utility for hiding focus outline but keeping accessible focus styles for mouse */
+:focus:not(:focus-visible) { outline: none; }
+
+/* Footer or other content spacing helpers (optional) */
+.main { padding-top: var(--nav-height, 64px); }

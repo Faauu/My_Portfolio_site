@@ -1,0 +1,37 @@
+:root{
+  --bg: #ffffff;
+  --card: #f3f4f6;
+  --text: #0b1020;
+  --muted: #6b7280;
+  --accent-start: #3b0a57; /* darkest purple */
+  --accent-end:   #0047ab; /* bluest tone */
+  --nav-height: 64px;
+  --radius-md: 12px;
+  --glass: rgba(255,255,255,0.06);
+  --shadow-sm: 0 3px 10px rgba(2,6,23,0.08);
+  --font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --nav-link-hover-bg: rgba(59,10,87,0.06);   /* subtle purple hover on light pages */
+  --nav-link-active-bg: rgba(59,10,87,0.14);  /* stronger purple active */
+  --nav-link-active-text: #220e2e;            /* darkest purple (accent-start) */
+
+  --nav-link-mobile-active-bg: rgba(255,255,255,0.12); /* for purple sidebar -> whiteish highlight */
+  --nav-link-mobile-active-text: #ffffff;
+
+  --nav-link-transition: 180ms ease;
+}
+
+[data-theme="dark"]{
+  --bg: #0b0f1a;
+  --card: rgba(255,255,255,0.02);
+  --text: #e6eefc;
+  --muted: #9aa4c0;
+  --glass: rgba(255,255,255,0.04);
+  --shadow-sm: 0 6px 18px rgba(0,0,0,0.45);
+   --nav-link-hover-bg: rgba(255,255,255,0.03);
+  --nav-link-active-bg: rgba(255,255,255,0.06);
+  --nav-link-active-text: var(--accent-end); /* use blue accent on dark theme for active text */
+
+  /* mobile sidebar (light BG) active text should be dark for readability */
+  --nav-link-mobile-active-bg: rgba(0,0,0,0.06);
+  --nav-link-mobile-active-text: #0b1020;
+}
