@@ -39,7 +39,7 @@ export default function Education() {
       ],
       type: "cert",
       clickable: true,
-      file: "public/Google_Azure_certificate.pdf"
+      file: "public/assets/Google_Azure_certificate.pdf"
     },
     {
       title: "Planned Certifications",
